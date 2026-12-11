@@ -1,0 +1,4 @@
+/bin/
+/dist/
+*.audit.json
+.DS_Store
