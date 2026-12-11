@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -131,7 +132,14 @@ func resolve(entries map[string]Entry, name string) bool {
 
 func readSnapshot(r io.Reader, id string) (Snapshot, error) {
 	var s Snapshot
-	decoder := json.NewDecoder(io.LimitReader(r, manifestLimit+1))
+	payload, err := io.ReadAll(io.LimitReader(r, manifestLimit+1))
+	if err != nil {
+		return s, err
+	}
+	if len(payload) > manifestLimit || !utf8.Valid(payload) {
+		return s, errors.New("expected a bounded UTF-8 manifest")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(payload))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&s); err != nil {
 		return s, err
@@ -142,6 +150,6 @@ func readSnapshot(r io.Reader, id string) (Snapshot, error) {
 	if s.ID != id {
 		return s, errors.New("manifest identifier does not match its filename")
 	}
-	_, err := validate(s)
+	_, err = validate(s)
 	return s, err
 }

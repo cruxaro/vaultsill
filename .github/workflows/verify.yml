@@ -25,6 +25,7 @@ jobs:
         run: |
           work=$(mktemp -d)
           CGO_ENABLED=0 go build -trimpath -o "$work/vaultsill" .
+          openssl dgst -sha256 "$work/vaultsill"
           mkdir "$work/source"
           printf 'Desk handbook\n' > "$work/source/handbook"
           chmod 640 "$work/source/handbook"
