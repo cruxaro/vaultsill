@@ -4,7 +4,19 @@ Vaultsill checks local file snapshots for missing or corrupt objects. It records
 
 ## Build
 
-Requires Go 1.27.5 or newer on macOS or Linux. From the source checkout:
+For Apple Silicon macOS or x86-64 Linux, download the matching archive and
+`SHA256SUMS` from the [private v0.1.0 release](https://github.com/cruxaro/vaultsill/releases/tag/v0.1.0).
+Verify the archive before extracting it. These commands select the Apple Silicon
+archive. Use the Linux archive name on Linux.
+
+```sh
+archive=vaultsill-0.1.0-darwin-arm64.tar.gz
+grep -F "  $archive" SHA256SUMS | shasum -a 256 -c -
+tar -xzf "$archive"
+cd "${archive%.tar.gz}"
+```
+
+Source builds require Go 1.27.5 or newer on macOS or Linux. From a source checkout:
 
 ```sh
 go build -o vaultsill .
