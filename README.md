@@ -5,7 +5,7 @@ Vaultsill checks local file snapshots for missing or corrupt objects. It records
 ## Build
 
 For Apple Silicon macOS or x86-64 Linux, download the matching archive and
-`SHA256SUMS` from the [private v0.1.0 release](https://github.com/cruxaro/vaultsill/releases/tag/v0.1.0).
+`SHA256SUMS` from the [v0.1.0 release](https://github.com/cruxaro/vaultsill/releases/tag/v0.1.0).
 Verify the archive before extracting it. These commands select the Apple Silicon
 archive. Use the Linux archive name on Linux.
 
